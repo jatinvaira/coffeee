@@ -1,0 +1,42 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: coffeee-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-coffeee_root_pass}
+      MYSQL_DATABASE: ${DB_NAME:-coffeee}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./coffeee.sql:/docker-entrypoint-initdb.d/01-coffeee.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASSWORD:-coffeee_root_pass}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  app:
+    build: .
+    container_name: coffeee-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-coffeee}
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-coffeee_root_pass}
+      UPLOAD_DIR: /var/coffeee-uploads
+      APP_ENV: ${APP_ENV:-development}
+    volumes:
+      - uploads_data:/var/coffeee-uploads
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql_data:
+  uploads_data:
