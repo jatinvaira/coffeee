@@ -1,15 +1,15 @@
-.tac{
-    display: flex;
-    position:relative;
-    left: 0px;
-    font-size: 170%;
-    font-weight: 400;
-    padding-top: 10px;
-    padding-bottom: 10px;
+.tac {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  margin: 1.2rem 0 1.6rem 0;
 }
 
-.tac .tac1{
-    padding-right: 10px;
-
-    margin-right: 10px;
+.tac .tac1 {
+  width: 1.7rem;
+  height: 1.7rem;
+  accent-color: var(--caramel);
+  cursor: pointer;
 }
