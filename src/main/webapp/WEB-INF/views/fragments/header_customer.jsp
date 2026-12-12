@@ -12,11 +12,11 @@
     <a href="${pageContext.request.contextPath}/profile">Profile</a>
   </nav>
   <div class="header-actions">
-    <a href="${pageContext.request.contextPath}/cart" class="btn">
+    <a href="${pageContext.request.contextPath}/cart" class="btn btn-primary btn-sm">
       <i class="fas fa-shopping-cart"></i> Cart
       <span id="cart-count" class="cart-badge"><c:out value="${empty cartCount ? 0 : cartCount}" /></span>
     </a>
-    <a href="${pageContext.request.contextPath}/logout" class="btn">Logout</a>
+    <a href="${pageContext.request.contextPath}/logout" class="btn btn-outline btn-sm">Logout</a>
   </div>
 </header>
 <div id="toast-notification" class="toast" role="status" aria-live="polite"></div>

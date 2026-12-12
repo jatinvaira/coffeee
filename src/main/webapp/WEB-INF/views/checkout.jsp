@@ -18,7 +18,10 @@
   <jsp:include page="/WEB-INF/views/fragments/header_customer.jsp" />
 
   <section class="page-section">
-    <h1 class="heading">checkout <span>complete order</span></h1>
+    <div class="section-header" style="margin-bottom: 2.6rem;">
+      <span class="section-eyebrow">Final Step</span>
+      <h1 class="section-title">Checkout &amp; Payment</h1>
+    </div>
     <jsp:include page="/WEB-INF/views/fragments/flash.jsp" />
 
     <div class="panel-container">
@@ -115,8 +118,8 @@
           </div>
 
           <div class="inline-actions" style="margin-top: 1rem;">
-            <a href="${pageContext.request.contextPath}/cart" class="btn">Back to Cart</a>
-            <button type="submit" class="btn">Place Order</button>
+            <a href="${pageContext.request.contextPath}/cart" class="btn btn-outline">Back to Cart</a>
+            <button type="submit" class="btn btn-primary">Place Order</button>
           </div>
         </form>
       </div>

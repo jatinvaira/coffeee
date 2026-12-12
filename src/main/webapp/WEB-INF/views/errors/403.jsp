@@ -7,7 +7,10 @@
 </head>
 <body>
   <section class="page-section">
-    <h1 class="heading">403 <span>access denied</span></h1>
+    <div class="section-header" style="margin-bottom: 2.6rem;">
+      <span class="section-eyebrow">Error 403</span>
+      <h1 class="section-title">Access Denied</h1>
+    </div>
     <div class="panel-container">
       <div class="card-panel empty-state">
         <p>You do not have permission to perform that action or your security token expired.</p>

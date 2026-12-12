@@ -5,8 +5,8 @@
 <head>
   <title>Sign Up — Coffeee</title>
   <jsp:include page="/WEB-INF/views/fragments/head.jsp" />
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/login.css" />
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/register.css" />
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/login.css?v=20261213" />
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/register.css?v=20261213" />
   <script>
     function validateRegisterForm() {
       const form = document.forms['reg'];
@@ -30,30 +30,51 @@
 <body>
   <jsp:include page="/WEB-INF/views/fragments/header.jsp" />
 
-  <section class="book page-section">
-    <h1 class="heading">join us <span>create account</span></h1>
+  <section class="page-section">
+    <div class="section-header" style="margin-bottom: 2.6rem;">
+      <span class="section-eyebrow">Join Coffeee</span>
+      <h1 class="section-title">Create Your Account</h1>
+    </div>
+
     <jsp:include page="/WEB-INF/views/fragments/flash.jsp" />
     <div id="client-error" class="alert alert-error" style="display: none;"></div>
 
-    <div class="form">
-      <form onsubmit="return validateRegisterForm()" name="reg" action="${pageContext.request.contextPath}/register" method="post">
-        <input type="hidden" name="_csrf" value="<c:out value='${csrfToken}' />" />
-        <div class="signup-t">SignUp</div>
-        <br />
-        <input type="text" placeholder="Full Name" id="Name" name="Name" class="box"
-               value="<c:out value='${nameValue}' />" required />
-        <input type="email" placeholder="Email" id="Email" name="Email" class="box"
-               value="<c:out value='${emailValue}' />" required />
-        <input type="text" placeholder="10-digit Phone" id="Phone" name="Phone" class="box"
-               value="<c:out value='${phoneValue}' />" pattern="\d{10}" required />
-        <input type="password" placeholder="Password (min 6 chars)" id="Password" name="Password" class="box" minlength="6" required />
-        <input type="password" placeholder="Confirm Password" id="CPass" name="CPass" class="box" minlength="6" required />
-        <div class="tac">
-          <input type="checkbox" class="tac1" id="Check" name="Check" required />
-          <label for="Check">I agree to the terms and conditions</label>
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <h2>Sign Up</h2>
+        <p class="auth-sub">Order online, track deliveries, and book café tables in seconds.</p>
+
+        <form onsubmit="return validateRegisterForm()" name="reg" action="${pageContext.request.contextPath}/register" method="post">
+          <input type="hidden" name="_csrf" value="<c:out value='${csrfToken}' />" />
+          <label class="form-label" for="Name">Full Name</label>
+          <input type="text" placeholder="Jatin Vaira" id="Name" name="Name" class="box"
+                 value="<c:out value='${nameValue}' />" required />
+
+          <label class="form-label" for="Email">Email Address</label>
+          <input type="email" placeholder="you@example.com" id="Email" name="Email" class="box"
+                 value="<c:out value='${emailValue}' />" required />
+
+          <label class="form-label" for="Phone">Phone Number (10 digits)</label>
+          <input type="text" placeholder="9876543210" id="Phone" name="Phone" class="box"
+                 value="<c:out value='${phoneValue}' />" pattern="\d{10}" required />
+
+          <label class="form-label" for="Password">Password (min 6 chars)</label>
+          <input type="password" placeholder="Create password" id="Password" name="Password" class="box" minlength="6" required />
+
+          <label class="form-label" for="CPass">Confirm Password</label>
+          <input type="password" placeholder="Repeat password" id="CPass" name="CPass" class="box" minlength="6" required />
+
+          <div class="tac">
+            <input type="checkbox" class="tac1" id="Check" name="Check" required />
+            <label for="Check">I agree to the terms and conditions</label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+
+        <div class="auth-footer-links" style="justify-content: center;">
+          <span>Already registered? <a href="${pageContext.request.contextPath}/login">Sign In</a></span>
         </div>
-        <button type="submit" class="btn">SignUp</button>
-      </form>
+      </div>
     </div>
   </section>
 

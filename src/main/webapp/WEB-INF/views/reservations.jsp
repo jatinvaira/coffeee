@@ -9,12 +9,17 @@
 <body>
   <jsp:include page="/WEB-INF/views/fragments/header_customer.jsp" />
 
-  <section class="page-section book">
-    <h1 class="heading">booking <span>reserve a table</span></h1>
+  <section class="page-section">
+    <div class="section-header" style="margin-bottom: 2.6rem;">
+      <span class="section-eyebrow">Café Seating</span>
+      <h1 class="section-title">Reserve a Table</h1>
+    </div>
     <jsp:include page="/WEB-INF/views/fragments/flash.jsp" />
 
     <div class="panel-container">
-      <form action="${pageContext.request.contextPath}/reservations" method="post">
+      <div class="card-panel">
+        <h2>Book Your Table</h2>
+        <form action="${pageContext.request.contextPath}/reservations" method="post" class="styled-form">
         <input type="hidden" name="_csrf" value="<c:out value='${csrfToken}' />" />
         <input type="hidden" name="action" value="create" />
         <input type="text" placeholder="Name" name="Name" class="box" value="<c:out value='${sessionScope.currentUser.name}' />" required />
@@ -39,8 +44,9 @@
         <input type="number" id="Guests" name="Guests" class="box" min="1" max="20" value="2" required />
 
         <textarea name="Info" placeholder="Special requests (e.g., window seat)" class="box" rows="4"></textarea>
-        <button type="submit" class="btn">Book Table</button>
+        <button type="submit" class="btn btn-primary">Book Table</button>
       </form>
+      </div>
 
       <div class="card-panel">
         <h2>My Reservations</h2>

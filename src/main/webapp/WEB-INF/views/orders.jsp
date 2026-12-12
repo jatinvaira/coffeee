@@ -11,7 +11,10 @@
   <jsp:include page="/WEB-INF/views/fragments/header_customer.jsp" />
 
   <section class="page-section">
-    <h1 class="heading">orders <span>order history</span></h1>
+    <div class="section-header" style="margin-bottom: 2.6rem;">
+      <span class="section-eyebrow">Track Purchases</span>
+      <h1 class="section-title">My Order History</h1>
+    </div>
     <jsp:include page="/WEB-INF/views/fragments/flash.jsp" />
 
     <div class="panel-container">

@@ -5,13 +5,17 @@
 <head>
   <title>Forgot Password — Coffeee</title>
   <jsp:include page="/WEB-INF/views/fragments/head.jsp" />
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/login.css" />
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/login.css?v=20261213" />
 </head>
 <body>
   <jsp:include page="/WEB-INF/views/fragments/header.jsp" />
 
-  <section class="book page-section">
-    <h1 class="heading">recovery <span>reset password</span></h1>
+  <section class="page-section">
+    <div class="section-header" style="margin-bottom: 2.6rem;">
+      <span class="section-eyebrow">Account Recovery</span>
+      <h1 class="section-title">Reset Password</h1>
+    </div>
+
     <jsp:include page="/WEB-INF/views/fragments/flash.jsp" />
 
     <c:if test="${not empty demoResetLink}">
@@ -21,17 +25,22 @@
       </div>
     </c:if>
 
-    <div class="form">
-      <form method="post" action="${pageContext.request.contextPath}/forgot-password">
-        <input type="hidden" name="_csrf" value="<c:out value='${csrfToken}' />" />
-        <div class="signup-t">Forgot Password</div>
-        <br />
-        <input type="email" placeholder="Registered Email" name="Email" class="box" required />
-        <button type="submit" class="btn">Generate Link</button>
-        <p style="font-size: 1.4rem; margin-top: 1.5rem;">
-          <a href="${pageContext.request.contextPath}/login" style="text-decoration: underline; color: var(--main-color);">Back to Login</a>
-        </p>
-      </form>
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <h2>Forgot Your Password?</h2>
+        <p class="auth-sub">Enter your registered email to generate a 30-minute reset link.</p>
+
+        <form method="post" action="${pageContext.request.contextPath}/forgot-password">
+          <input type="hidden" name="_csrf" value="<c:out value='${csrfToken}' />" />
+          <label class="form-label" for="Email">Registered Email</label>
+          <input type="email" placeholder="you@example.com" id="Email" name="Email" class="box" required />
+          <button type="submit" class="btn btn-primary btn-block">Generate Reset Link</button>
+        </form>
+
+        <div class="auth-footer-links" style="justify-content: center;">
+          <a href="${pageContext.request.contextPath}/login">Back to Sign In</a>
+        </div>
+      </div>
     </div>
   </section>
 

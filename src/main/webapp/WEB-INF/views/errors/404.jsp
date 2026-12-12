@@ -7,7 +7,10 @@
 </head>
 <body>
   <section class="page-section">
-    <h1 class="heading">404 <span>page not found</span></h1>
+    <div class="section-header" style="margin-bottom: 2.6rem;">
+      <span class="section-eyebrow">Error 404</span>
+      <h1 class="section-title">Page Not Found</h1>
+    </div>
     <div class="panel-container">
       <div class="card-panel empty-state">
         <p>The page you are looking for could not be found.</p>

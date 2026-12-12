@@ -10,7 +10,10 @@
   <jsp:include page="/WEB-INF/views/fragments/header_customer.jsp" />
 
   <section class="page-section">
-    <h1 class="heading">profile <span>account settings</span></h1>
+    <div class="section-header" style="margin-bottom: 2.6rem;">
+      <span class="section-eyebrow">Account Settings</span>
+      <h1 class="section-title">My Profile</h1>
+    </div>
     <jsp:include page="/WEB-INF/views/fragments/flash.jsp" />
 
     <div class="panel-container">

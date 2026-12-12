@@ -11,6 +11,6 @@
     <a href="${pageContext.request.contextPath}/admin/reviews">Reviews</a>
   </nav>
   <div class="header-actions">
-    <a href="${pageContext.request.contextPath}/logout" class="btn">Logout</a>
+    <a href="${pageContext.request.contextPath}/logout" class="btn btn-outline btn-sm">Logout</a>
   </div>
 </header>

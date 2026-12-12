@@ -12,7 +12,10 @@
   <jsp:include page="/WEB-INF/views/fragments/header_admin.jsp" />
 
   <section class="page-section">
-    <h1 class="heading">products <span>manage menu</span></h1>
+    <div class="section-header" style="margin-bottom: 2.6rem;">
+      <span class="section-eyebrow">Admin Portal</span>
+      <h1 class="section-title">Manage Menu Products</h1>
+    </div>
     <jsp:include page="/WEB-INF/views/fragments/flash.jsp" />
 
     <div class="panel-container">

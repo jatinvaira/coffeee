@@ -12,7 +12,10 @@
   <jsp:include page="/WEB-INF/views/fragments/header_customer.jsp" />
 
   <section class="page-section">
-    <h1 class="heading">cart <span>your order</span></h1>
+    <div class="section-header" style="margin-bottom: 2.6rem;">
+      <span class="section-eyebrow">Your Order</span>
+      <h1 class="section-title">Shopping Cart</h1>
+    </div>
     <jsp:include page="/WEB-INF/views/fragments/flash.jsp" />
 
     <div class="panel-container">
@@ -77,8 +80,8 @@
               </form>
               <div class="inline-actions">
                 <strong style="font-size: 2rem;">Subtotal: ₹<fmt:formatNumber value="${cartSubtotal}" minFractionDigits="2" maxFractionDigits="2" /></strong>
-                <a href="${pageContext.request.contextPath}/customer#menu" class="btn">Continue Shopping</a>
-                <a href="${pageContext.request.contextPath}/checkout" class="btn">Proceed to Checkout</a>
+                <a href="${pageContext.request.contextPath}/customer#menu" class="btn btn-outline">Continue Shopping</a>
+                <a href="${pageContext.request.contextPath}/checkout" class="btn btn-primary">Proceed to Checkout</a>
               </div>
             </div>
           </c:otherwise>
